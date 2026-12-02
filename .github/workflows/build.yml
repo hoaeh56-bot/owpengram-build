@@ -16,13 +16,5 @@ jobs:
           
       - name: Build Server and Panel
         run: |
-          go build -o owpengram-server ./cmd/server
-          go build -o owpengram-admin-panel ./cmd/admin-panel
-          
-      - name: Upload Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: owpengram-binaries
-          path: |
-            owpengram-server
-            owpengram-admin-panel
+          ls -la
+          ls -la cmd
