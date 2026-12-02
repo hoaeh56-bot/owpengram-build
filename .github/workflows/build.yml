@@ -14,11 +14,15 @@ jobs:
         with:
           go-version: '1.25'
           
-      - name: List Files
+      - name: Build Server and Panel
         run: |
-          echo "--- ROOT ---"
-          ls -la
-          echo "--- CMD ---"
-          ls -la cmd
-          echo "--- INTERNAL ---"
-          ls -la internal
+          go build -o owpengram-server ./cmd/telesrv
+          go build -o owpengram-admin-panel ./cmd/telesrv-admin
+          
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: owpengram-binaries
+          path: |
+            owpengram-server
+            owpengram-admin-panel
